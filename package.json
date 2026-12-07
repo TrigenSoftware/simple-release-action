@@ -23,7 +23,7 @@
     "node_modules"
   ],
   "dependencies": {
-    "@actions/cache": "^6.1.0",
+    "@actions/cache": "^6.3.0",
     "@actions/core": "^3.0.1",
     "@actions/exec": "^3.0.0",
     "@actions/github": "^9.1.1",
@@ -31,6 +31,6 @@
     "@simple-release/core": "^4.0.0",
     "@simple-release/github": "^4.0.0",
     "@simple-release/github-action": "^4.0.0",
-    "npm": "^11.4.1"
+    "npm": "^11.21.3"
   }
 }
