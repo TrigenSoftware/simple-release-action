@@ -31,6 +31,6 @@
     "@simple-release/core": "^4.0.0",
     "@simple-release/github": "^4.0.0",
     "@simple-release/github-action": "^4.0.0",
-    "npm": "^11.21.3"
+    "npm": "^12.2.3"
   }
 }
