@@ -58,15 +58,17 @@ jobs:
   check:
     runs-on: ubuntu-latest
     name: Context check
+    permissions:
+      contents: read
     outputs:
       continue: ${{ steps.check.outputs.continue }}
       workflow: ${{ steps.check.outputs.workflow }}
     steps:
       - name: Checkout the repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Context check
         id: check
-        uses: trigensoftware/simple-release-action@v1
+        uses: TrigenSoftware/simple-release-action@v3
         with:
           workflow: check
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -75,11 +77,14 @@ jobs:
     name: Pull request
     needs: check
     if: needs.check.outputs.workflow == 'pull-request'
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - name: Checkout the repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Create or update pull request
-        uses: trigensoftware/simple-release-action@v1
+        uses: TrigenSoftware/simple-release-action@v3
         with:
           workflow: pull-request
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -88,30 +93,32 @@ jobs:
     name: Release
     needs: check
     if: needs.check.outputs.workflow == 'release'
+    permissions:
+      contents: write
     steps:
       - name: Checkout the repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Install pnpm
-        uses: pnpm/action-setup@v2
+        uses: pnpm/action-setup@v6
         with:
-          version: 10
+          version: 12
       - name: Install Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 18
+          node-version: 24
           cache: 'pnpm'
           registry-url: 'https://registry.npmjs.org'
       - name: Install dependencies
         run: pnpm install
       - name: Release
-        uses: trigensoftware/simple-release-action@v1
+        uses: TrigenSoftware/simple-release-action@v3
         with:
           workflow: release
           github-token: ${{ secrets.GITHUB_TOKEN }}
           npm-token: ${{ secrets.NPM_TOKEN }}
 ```
 
-Now every time you push to the `main` branch, the action will create or update a pull request with a version bump and updated changelog if necessary. When the pull request is merged, it will automatically release the project. Also you can comment on the pull request to pass additional options to simple-release:
+Now every time you push to the `main` branch, the action will create or update a pull request with a version bump and updated changelog if necessary. When the pull request is squash-merged, it will automatically release the project. Also you can comment on the pull request to pass additional options to simple-release:
 
 ````md
 !simple-release/set-options
