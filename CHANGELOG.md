@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [3.0.1](https://github.com/TrigenSoftware/simple-release-action/compare/v3.0.0...v3.0.1) (2026-12-07)
+
+### Bug Fixes
+
+* **deps:** update dependencies ([#47](https://github.com/TrigenSoftware/simple-release-action/issues/47)) ([a7bd91d](https://github.com/TrigenSoftware/simple-release-action/commit/a7bd91d6d188d5e0e02066c5feeff90fdc696783))
+* **deps:** update npm to v12 ([#48](https://github.com/TrigenSoftware/simple-release-action/issues/48)) ([bba0d38](https://github.com/TrigenSoftware/simple-release-action/commit/bba0d38b0835f1259da40b21bcd5b4ede8c8d384))
+
 ## [3.0.0](https://github.com/TrigenSoftware/simple-release-action/compare/v2.0.10...v3.0.0) (2026-11-16)
 
 ### ⚠ BREAKING CHANGES
